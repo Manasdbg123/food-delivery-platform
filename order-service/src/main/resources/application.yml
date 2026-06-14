@@ -1,18 +1,29 @@
-server:
-  port: 8085
 spring:
   application:
     name: order-service
   datasource:
-    url: jdbc:mysql://localhost:3306/order_db?useSSL=false
+    url: jdbc:mysql://localhost:3306/restaurant_db?allowPublicKeyRetrieval=true&useSSL=false
     username: root
-    password: rootpassword
+    password: manas@9546
+    driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
       ddl-auto: update
+    show-sql: true
   kafka:
     bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+server:
+  port: 8083
+
 eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka/
+
+# We will generate your real test key shortly
+stripe:
+  secret-key: sk_test_51Ti7CxJzDnAUrkeN43DvzmwC9WM3EhUOIbW2iodNoVDrgheKy52eMyRpmROP1j0nBpxtTMHmXjcHndcU7KZiYFeO00jQqRhrMB

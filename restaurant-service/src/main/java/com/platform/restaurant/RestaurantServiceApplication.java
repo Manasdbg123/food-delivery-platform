@@ -1,4 +1,4 @@
-package com.platform.restaurant.repository;
+package com.platform.restaurant;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

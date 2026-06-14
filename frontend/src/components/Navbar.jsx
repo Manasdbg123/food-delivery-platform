@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, Percent, HelpCircle, User, ShoppingCart, ChevronDown, MapPin } from 'lucide-react';
+import { Search, Percent, HelpCircle, User, ShoppingCart, ChevronDown, Utensils } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useLocationState } from '../context/LocationContext';
 
@@ -9,16 +9,20 @@ const Navbar = () => {
   const { cart } = useCart();
   const { city, setCity } = useLocationState();
   const [showLoc, setShowLoc] = useState(false);
-  
-  const cities = ['Bangalore', 'Mumbai', 'Delhi', 'Hyderabad', 'Chennai'];
 
   return (
     <header style={{ boxShadow: '0 15px 40px -20px rgba(40,44,63,.15)', position: 'sticky', top: 0, backgroundColor: '#fff', zIndex: 1000 }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 20px', height: '80px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '30px' }}>
-          <div onClick={() => navigate('/dashboard')} style={{ cursor: 'pointer' }}>
-            <img src="https://upload.wikimedia.org/wikipedia/en/1/12/Swiggy_logo.svg" alt="Logo" style={{ height: '30px' }} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '40px' }}>
+          
+          {/* BULLETPROOF LOGO */}
+          <div onClick={() => navigate('/dashboard')} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ backgroundColor: '#fc8019', padding: '6px', borderRadius: '10px', display: 'flex', alignItems: 'center' }}>
+              <Utensils color="white" size={20} />
+            </div>
+            <span style={{ fontSize: '22px', fontWeight: '900', letterSpacing: '-0.5px', color: '#fc8019' }}>FoodExpress</span>
           </div>
+
           <div style={{ position: 'relative' }}>
             <div onClick={() => setShowLoc(!showLoc)} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px', fontSize: '14px' }}>
               <span style={{ fontWeight: 'bold', color: '#3d4152', borderBottom: '2px solid #3d4152' }}>Home</span>
@@ -26,10 +30,9 @@ const Navbar = () => {
             </div>
             {showLoc && (
               <div style={{ position: 'absolute', top: '40px', left: 0, background: 'white', padding: '10px', border: '1px solid #e9e9eb', borderRadius: '12px', boxShadow: '0 10px 20px rgba(0,0,0,0.1)', width: '200px' }}>
-                <h4 style={{ margin: '0 0 10px 5px', color: '#7e808c', fontSize: '12px' }}>SELECT CITY</h4>
-                {cities.map(c => (
+                {['Bangalore', 'Mumbai', 'Delhi', 'Hyderabad', 'Chennai'].map(c => (
                   <div key={c} onClick={() => { setCity(c); setShowLoc(false); navigate('/dashboard'); }} style={{ padding: '10px', cursor: 'pointer', borderRadius: '8px', color: city === c ? '#fc8019' : '#3d4152', fontWeight: city === c ? 'bold' : 'normal' }}>
-                    <MapPin size={14} style={{ marginRight: '8px', display: 'inline' }} /> {c}
+                    {c}
                   </div>
                 ))}
               </div>
