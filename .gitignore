@@ -1,0 +1,15 @@
+﻿# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# Java/Spring Boot
+target/
+*.jar
+*.war
+.idea/
+*.iml
+
+# OS generated files
+.DS_Store
+Thumbs.db
