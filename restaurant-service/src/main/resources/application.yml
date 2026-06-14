@@ -16,14 +16,13 @@ spring:
       ddl-auto: update
     show-sql: true
 
-  # 2. Redis Cache Configuration
-  cache:
-    type: redis
-  data:
-    redis:
-      host: localhost
-      port: 6379
-
+  # 2. Redis Cache Configuration (Upstash Cloud)
+    # 2. Redis Cache Configuration (Upstash Cloud)
+    cache:
+      type: redis
+    data:
+      redis:
+        url: rediss://default:gQAAAAAAAcOjAAIgcDFhNzNiMmQyMzk1MmE0MDljYTk5ZTA1MmY3MzVmOTk3YQ@current-flea-115619.upstash.io:6379
 # 3. Eureka Load Balancer Registration
 eureka:
   client:

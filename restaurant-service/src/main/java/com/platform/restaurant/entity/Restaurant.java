@@ -2,12 +2,12 @@ package com.platform.restaurant.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
-import java.io.Serializable; // <-- Add the import
+import java.io.Serializable;
 
 @Data
 @Entity
 @Table(name = "restaurants")
-public class Restaurant implements Serializable { // <-- Add the interface here
+public class Restaurant implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

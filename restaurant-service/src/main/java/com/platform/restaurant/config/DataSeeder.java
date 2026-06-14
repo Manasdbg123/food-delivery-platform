@@ -18,7 +18,6 @@ public class DataSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        // Only insert data if the database is currently empty
         if (repository.count() == 0) {
             Restaurant r1 = new Restaurant();
             r1.setName("The Spice Route");
